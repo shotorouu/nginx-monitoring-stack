@@ -34,3 +34,4 @@ deploy_to_vm:
     - docker compose up -d --force-recreate
   environment:
     name: production
+#
