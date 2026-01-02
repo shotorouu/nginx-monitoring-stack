@@ -752,7 +752,7 @@
         "allValue": ".*",
         "current": {},
         "datasource": "Prometheus",
-        "definition": "label_values({__name__=~\"container.*\"},instance)",
+        "definition": "label_values({__name__=~\"container.*\",id!~\".*runner.*|.*helper.*\"},id)",
         "description": null,
         "error": null,
         "hide": 0,
@@ -762,7 +762,7 @@
         "name": "host",
         "options": [],
         "query": {
-          "query": "label_values({__name__=~\"container.*\"},instance)",
+          "query": "label_values({__name__=~\"container.*\",id!~\".*runner.*|.*helper.*\"},id)",
           "refId": "Prometheus-host-Variable-Query"
         },
         "refresh": 1,
