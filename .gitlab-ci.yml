@@ -1,0 +1,35 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  APP_DIR: "/home/ali/stack"
+
+build-image:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:latest .
+    - docker push $CI_REGISTRY_IMAGE:latest
+  tags:
+    - docker
+
+deploy_to_vm:
+  stage: deploy
+  tags:
+    - myshrun
+  script:
+    - mkdir -p $APP_DIR
+    - cp docker-compose.yml $APP_DIR/
+    - cp prometheus.yml $APP_DIR/
+    - cp -r provisioning $APP_DIR/
+    - cd $APP_DIR
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker compose pull
+    - docker compose up -d
+  environment:
+    name: production
