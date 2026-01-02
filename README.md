@@ -26,3 +26,17 @@ which couldn't see container names due to cgroup v2—Grafana only showed long I
 The project uses two types of GitLab Runners:
 1. Docker Executor (tag: docker) 
 2. Shell Executor (tag: myshrun)
+
+## Screenshots of the Project
+
+### Dashboard (Grafana)
+![Dashboard](./Screenshots/dashboard.png)
+
+### CI/CD Pipeline
+![Pipeline](./Screenshots/pipeline.png)
+
+### Prometheus Targets
+![Prometheus](./Screenshots/prometheus.png)
+
+### Website Status
+![Website](./Screenshots/website.png)
