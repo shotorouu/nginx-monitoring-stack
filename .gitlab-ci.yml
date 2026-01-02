@@ -3,7 +3,7 @@ stages:
   - deploy
 
 variables:
-  APP_DIR: "/home/ali/stack"
+  APP_DIR: "/home/ali/nginx-monitoring-stack"
 
 build-image:
   stage: build
